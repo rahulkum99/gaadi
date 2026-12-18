@@ -18,6 +18,19 @@ Base URL: `/api/v1/`
 
 The API uses URL path versioning. Only `v1` is accepted. Unversioned paths such as `/api/auth/login/` and unknown versions such as `/api/v2/` return 404.
 
+Health probes (no auth, no throttle):
+
+| Path | Use |
+|---|---|
+| `GET /health/` | Docker / ALB / uptime monitors |
+| `GET /api/v1/health/` | Same check under the versioned API |
+
+```json
+{ "status": "ok", "checks": { "database": "ok" } }
+```
+
+Returns `503` with `"status": "error"` if the database is unreachable.
+
 Send authenticated requests as:
 
 ```http

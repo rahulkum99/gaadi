@@ -255,3 +255,10 @@ class AccountsRBACTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.admin.refresh_from_db()
         self.assertTrue(self.admin.is_active)
+
+    def test_health_endpoints_are_public(self):
+        for path in ("/health/", f"{API_V1}/health/"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, status.HTTP_200_OK, path)
+            self.assertEqual(response.data["status"], "ok")
+            self.assertEqual(response.data["checks"]["database"], "ok")
